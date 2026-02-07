@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_atomicchonk-roadrecon-mcp-server"
+version = "0.1.0"
+description = "ROADrecon MCP Server - Provides MCP access to ROADrecon Azure AD data for security analysis"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "mcp>=1.5.0",
+    "httpx>=0.24.0",
+]
+
+[project.scripts]
+roadrecon-mcp-server = "roadrecon_mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/roadrecon_mcp_server.py",
+    "/README.md",
+    "/requirements.txt",
+]
